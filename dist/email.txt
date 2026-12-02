@@ -1,0 +1,13 @@
+Olá, {{ lead.name }}!
+
+Mais um ano chega ao fim e queremos aproveitar este momento para agradecer por tudo o que você fez ao longo de 2026.
+
+SEU PRESENTE DE NATAL: R$ 300,00, creditados no seu Cartão UP em 15/12.
+
+Neste ano, escolhemos um formato mais sustentável, sem emissão de cartão físico. O crédito já está disponível para você utilizar.
+
+Agradecemos por fazer parte desta história de cuidado e desejamos um Natal cheio de boas lembranças ao lado das pessoas que são importantes para você.
+
+Boas festas!
+
+© 2026 Unimed Uberlândia

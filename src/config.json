@@ -1,0 +1,26 @@
+{
+  "_sobre": "Conteúdo editável do cartão. Mude aqui e rode `npm run build`. Textos aceitam <b>.",
+
+  "assunto": "Seu presente de Natal chegou!",
+  "preheader": "Um agradecimento da Unimed Uberlândia por tudo o que você fez em 2026.",
+
+  "tagNome": "{{ lead.name }}",
+  "nomePreview": "Maria",
+
+  "saudacao": "Olá, [[nome]]!",
+  "abertura": "Mais um ano chega ao fim e queremos aproveitar este momento para agradecer por tudo o que você fez ao longo de 2026.",
+  "textoBotao": "Toque para abrir<br>o seu presente",
+
+  "eyebrow": "Seu presente de Natal",
+  "valor": "R$ 300,00",
+  "detalheValor": "creditados no seu <b>Cartão UP</b> em <b>15/12</b>",
+  "paragrafos": [
+    "Neste ano, escolhemos um formato mais sustentável, sem emissão de cartão físico. O crédito já está disponível para você utilizar.",
+    "Agradecemos por fazer parte desta história de cuidado e desejamos um Natal cheio de boas lembranças ao lado das pessoas que são importantes para você."
+  ],
+  "fechamento": "Boas festas!",
+  "rodape": "© 2026 Unimed Uberlândia",
+
+  "assetsBaseUrl": "",
+  "fontsBaseUrl": ""
+}

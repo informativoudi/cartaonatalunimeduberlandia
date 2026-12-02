@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Cartão de Natal 2026 · Unimed Uberlândia
+   - $token  → valor de src/tokens.json (trocado no build)
+   - [[chave]] → valor de src/config.json (trocado no build)
+   Regra de ouro: a versão SEM animação (Gmail, Outlook) precisa estar
+   completa sozinha. A animação só entra dentro dos blocos WebKit no fim.
+   ========================================================================== */
+
+[[fontFace]]
+
+body{margin:0;padding:0;background:$areia;-webkit-text-size-adjust:100%;}
+.wrap{max-width:600px;margin:0 auto;font-family:$fonte;position:relative;overflow:hidden;background:$verde-institucional;}
+.chk{display:none;}
+
+/* Confete caindo ao fundo (só anima em WebKit) */
+.confetti{position:absolute;top:0;left:0;right:0;height:100%;pointer-events:none;overflow:hidden;}
+.confetti i{position:absolute;top:-30px;display:block;width:7px;height:14px;border-radius:2px;background:$verde-citrico;opacity:.9;}
+.confetti i.w{background:$branco;opacity:.75;}
+.confetti i.o{background:$laranja;}
+.confetti i.s{width:5px;height:10px;}
+
+/* Cabeçalho */
+.top{text-align:center;padding:32px 20px 0;position:relative;}
+.top img{display:inline-block;border:0;width:190px;max-width:55%;height:auto;}
+
+/* Saudação */
+.msg{position:relative;color:$texto-sobre-verde;font-size:16px;line-height:1.65;text-align:center;margin:0;padding:22px 32px 4px;}
+.msg b{font-family:$fonte;color:$branco;font-weight:800;letter-spacing:-.02em;font-size:28px;line-height:1.2;display:block;margin-bottom:10px;}
+
+/* Palco do presente (escondido fora do WebKit) */
+.stage{display:none;position:relative;height:430px;max-height:430px;overflow:hidden;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 46%);}
+.hint{display:none;text-align:center;position:absolute;bottom:22px;left:0;right:0;cursor:pointer;}
+.hint span{display:inline-block;background:$branco;color:$verde-petroleo;font-family:$fonte;font-weight:700;font-size:15px;line-height:1.3;padding:14px 28px;border-radius:999px;box-shadow:$sombra;}
+
+/* Presente em perspectiva (SVG inline: Apple Mail e iOS desenham; os demais nem veem o palco) */
+.gift{position:relative;display:block;width:260px;height:280px;margin:56px auto 0;cursor:pointer;}
+.gift svg{position:absolute;left:0;top:0;width:260px;height:260px;display:block;overflow:visible;}
+.gift-inner{position:absolute;left:0;top:0;width:260px;height:260px;}
+.flaps{position:absolute;left:0;top:0;width:260px;height:260px;opacity:0;transform-origin:130px 130px;}
+.lid{position:absolute;left:0;top:0;width:260px;height:260px;transform-origin:130px 130px;}
+.shadow{position:absolute;left:50%;bottom:6px;width:170px;height:22px;margin-left:-85px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,40,30,.38) 0,rgba(0,40,30,0) 70%);}
+.glow{position:absolute;left:50%;top:40px;width:200px;height:200px;margin-left:-100px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(177,211,75,.55) 32%,rgba(177,211,75,0) 68%);}
+.pop{position:absolute;left:126px;top:118px;display:block;width:8px;height:16px;border-radius:2px;background:$verde-citrico;opacity:0;}
+.pop.w{background:$branco;}
+.pop.o{background:$laranja;}
+.pop.s{width:6px;height:6px;border-radius:50%;}
+
+/* Cartão aberto (visível direto em Gmail/Outlook) */
+.card{margin:22px 20px 0;background:$branco;border-radius:$raio-box;text-align:center;padding:32px 24px 28px;position:relative;box-shadow:$sombra;}
+.eyebrow{display:inline-block;background:$verde-petroleo;color:$branco;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:999px;font-weight:700;}
+.card p{color:$texto-suave;font-size:15px;line-height:1.65;margin:12px 0;}
+.value{margin:20px auto;padding:22px 12px 20px;background:$verde-petroleo;background-image:linear-gradient(135deg,$verde-institucional 0%,$verde-petroleo 100%);border-radius:$raio-box-sm;}
+.value strong{display:block;font-family:$fonte;font-weight:800;letter-spacing:-.03em;color:$verde-citrico;font-size:54px;line-height:1.05;}
+.value span{display:block;color:$branco;font-size:15px;line-height:1.5;margin-top:8px;}
+
+/* Assinatura: o Pinheiro vira a árvore de Natal */
+.sign{margin-top:18px;}
+.star{display:block;color:$laranja;font-size:22px;line-height:1;margin-bottom:2px;}
+.tree{display:inline-block;border:0;width:72px;height:auto;}
+.card .bf{font-family:$fonte-slab;color:$verde-petroleo;font-size:26px;font-weight:700;margin:10px 0 0;letter-spacing:-.01em;}
+
+/* Rodapé */
+.foot{text-align:center;color:$texto-sobre-verde;font-size:12px;line-height:1.5;padding:28px 20px 30px;position:relative;}
+.foot img{display:block;margin:0 auto 10px;border:0;width:36px;height:auto;opacity:.9;}
+
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:.9}100%{transform:translateY(1150px) rotate(540deg);opacity:.15}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shadowFloat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.7}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes lidOff{0%{transform:translate(0,0) rotate(0);opacity:1}40%{transform:translate(-6px,-104px) rotate(-12deg);opacity:1}75%{transform:translate(-8px,-116px) rotate(-15deg);opacity:1}100%{transform:translate(-10px,-128px) rotate(-17deg);opacity:0}}
+@keyframes flapsOpen{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes glowUp{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+@keyframes p1{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-120px,-150px) rotate(320deg)}}
+@keyframes p2{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-70px,-190px) rotate(-260deg)}}
+@keyframes p3{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-20px,-210px) rotate(400deg)}}
+@keyframes p4{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(30px,-200px) rotate(-380deg)}}
+@keyframes p5{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(80px,-180px) rotate(300deg)}}
+@keyframes p6{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(130px,-140px) rotate(-300deg)}}
+@keyframes p7{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-150px,-80px) rotate(240deg)}}
+@keyframes p8{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(155px,-70px) rotate(-240deg)}}
+@keyframes p9{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-45px,-140px) rotate(200deg)}}
+@keyframes p10{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(55px,-130px) rotate(-200deg)}}
+@keyframes stageOut{0%{max-height:430px;opacity:1}100%{max-height:0;opacity:0}}
+@keyframes reveal{0%{opacity:0;transform:translateY(40px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+@media only screen and (max-width:480px){
+  .value strong{font-size:44px}
+  .msg b{font-size:23px}
+  .msg{padding-left:22px;padding-right:22px}
+  .card{margin-left:14px;margin-right:14px;padding-left:18px;padding-right:18px}
+}
+
+/* Quem pediu menos movimento no sistema não vê o confete caindo */
+@media (prefers-reduced-motion:reduce){
+  .confetti{display:none !important}
+}
+
+/* --------------------------------------------------------------------------
+   Versão animada: Apple Mail, iOS Mail e clientes WebKit.
+   Os dois blocos são iguais de propósito (cada cliente aceita um deles).
+   O conteúdo vem de src/animation.css, inserido nos dois pelo build.
+   -------------------------------------------------------------------------- */
+@media screen and (-webkit-min-device-pixel-ratio:0) and (min-color-index:0){
+  [[animado]]
+}
+@supports (-webkit-touch-callout:none){
+  [[animado]]
+}

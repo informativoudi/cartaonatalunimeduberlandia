@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<title>[[assunto]]</title>
+<style>
+[[css]]
+</style>
+</head>
+<body>
+<!-- Pré-cabeçalho: texto que aparece ao lado do assunto na caixa de entrada -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">[[preheader]]</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ece3d9" style="background:#ece3d9;">
+<tr><td align="center" style="padding:24px 0;">
+<div class="wrap" style="background:#00995d;">
+  <input type="checkbox" id="abrir" class="chk">
+
+  <div class="confetti" aria-hidden="true">
+    <i style="left:5%;animation-delay:0s"></i>
+    <i class="w s" style="left:14%;animation-delay:2.4s"></i>
+    <i style="left:24%;animation-delay:5.1s"></i>
+    <i class="o s" style="left:36%;animation-delay:1.2s"></i>
+    <i class="w" style="left:48%;animation-delay:6.3s"></i>
+    <i class="s" style="left:61%;animation-delay:3.4s"></i>
+    <i class="w" style="left:72%;animation-delay:0.6s"></i>
+    <i style="left:83%;animation-delay:4.6s"></i>
+    <i class="o" style="left:92%;animation-delay:2.0s"></i>
+    <i class="w s" style="left:97%;animation-delay:7.2s"></i>
+  </div>
+
+  <div class="top">
+    <img src="[[img.logo]]" alt="Unimed Uberlândia" width="190">
+  </div>
+
+  <p class="msg">
+    <b>[[saudacao]]</b>
+    [[abertura]]
+  </p>
+
+  <!-- FECHADO: só aparece em clientes WebKit (Apple Mail, iOS) -->
+  <div class="stage">
+    <label for="abrir" class="gift" aria-label="Abrir o presente">
+      <span class="shadow"></span>
+      <span class="glow"></span>
+      <span class="gift-inner">
+        <!-- Caixa -->
+        <svg viewBox="0 0 240 240" width="260" height="260" aria-hidden="true">
+          <defs>
+            <linearGradient id="unBoxL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1ebe3"/></linearGradient>
+            <linearGradient id="unBoxR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4dace"/><stop offset="1" stop-color="#d3c7b8"/></linearGradient>
+            <linearGradient id="unInside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#002b29"/><stop offset="1" stop-color="#004e4c"/></linearGradient>
+          </defs>
+          <clipPath id="unRim"><polygon points="40,120 120,90 200,120 120,150"/></clipPath>
+          <g clip-path="url(#unRim)">
+            <polygon points="40,120 120,90 200,120 120,150" fill="url(#unInside)"/>
+            <polygon points="40,120 120,90 120,124 40,154" fill="#c9bcab"/>
+            <polygon points="120,90 200,120 200,154 120,124" fill="#e6dccf"/>
+          </g>
+          <polygon points="40,120 120,150 120,225 40,195" fill="url(#unBoxL)"/>
+          <polygon points="120,150 200,120 200,195 120,225" fill="url(#unBoxR)"/>
+          <polygon points="72,132 88,138 88,213 72,207" fill="#b1d34b"/>
+          <polygon points="152,138 168,132 168,207 152,213" fill="#93b437"/>
+          <line x1="120" y1="150" x2="120" y2="225" stroke="#ffffff" stroke-opacity=".7" stroke-width="1"/>
+        </svg>
+        <span class="pop p1"></span><span class="pop w p2"></span><span class="pop s p3"></span><span class="pop o p4"></span><span class="pop w s p5"></span>
+        <span class="pop p6"></span><span class="pop w p7"></span><span class="pop s p8"></span><span class="pop w p9"></span><span class="pop o s p10"></span>
+        <!-- Abas que se abrem junto com a tampa -->
+        <span class="flaps">
+          <svg viewBox="0 0 240 240" width="260" height="260" aria-hidden="true">
+            <polygon points="40,120 120,90 104,62 26,94" fill="#efe7dc"/>
+            <polygon points="120,90 200,120 214,94 136,62" fill="#ddd2c4"/>
+            <polygon points="40,120 120,150 98,170 12,138" fill="#f7f2ec"/>
+            <polygon points="120,150 200,120 228,138 142,170" fill="#e9e0d4"/>
+            <polygon points="72,132 88,138 60,156 44,150" fill="#b1d34b"/>
+            <polygon points="152,138 168,132 196,150 180,156" fill="#a3c440"/>
+          </svg>
+        </span>
+        <!-- Tampa com laço -->
+        <span class="lid">
+          <svg viewBox="0 0 240 240" width="260" height="260" aria-hidden="true">
+            <defs>
+              <linearGradient id="unLidTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3ede5"/></linearGradient>
+            </defs>
+            <polygon points="34,118 120,150 120,166 34,134" fill="#efe8df"/>
+            <polygon points="120,150 206,118 206,134 120,166" fill="#d2c6b7"/>
+            <polygon points="69.5,131.2 84.5,136.8 84.5,152.8 69.5,147.2" fill="#a3c440"/>
+            <polygon points="155.5,136.8 170.5,131.2 170.5,147.2 155.5,152.8" fill="#86a52f"/>
+            <polygon points="34,118 120,86 206,118 120,150" fill="url(#unLidTop)"/>
+            <polygon points="69.5,131.2 84.5,136.8 170.5,104.8 155.5,99.2" fill="#b1d34b"/>
+            <polygon points="155.5,136.8 170.5,131.2 84.5,99.2 69.5,104.8" fill="#b1d34b"/>
+            <path d="M114,118 L98,144 L107,141 L109,151 L121,121 Z" fill="#93b437"/>
+            <path d="M126,118 L142,144 L133,141 L131,151 L119,121 Z" fill="#86a52f"/>
+            <path d="M120,117 C106,84 70,78 79,104 C84,118 106,122 120,117 Z" fill="#b1d34b"/>
+            <path d="M115,113 C104,95 88,92 90,104 C92,112 105,115 115,113 Z" fill="#6f8d22"/>
+            <path d="M120,117 C134,84 170,78 161,104 C156,118 134,122 120,117 Z" fill="#a3c440"/>
+            <path d="M125,113 C136,95 152,92 150,104 C148,112 135,115 125,113 Z" fill="#5f7a1c"/>
+            <ellipse cx="120" cy="117" rx="10" ry="7.5" fill="#93b437"/>
+            <ellipse cx="117.5" cy="114.5" rx="4.5" ry="2.6" fill="#d3e98f"/>
+          </svg>
+        </span>
+      </span>
+    </label>
+    <label for="abrir" class="hint"><span>[[textoBotao]]</span></label>
+  </div>
+
+  <!-- ABERTO: aparece direto em Gmail, Outlook e demais clientes -->
+  <div class="card">
+    <span class="eyebrow">[[eyebrow]]</span>
+    <div class="value">
+      <strong>[[valor]]</strong>
+      <span>[[detalheValor]]</span>
+    </div>
+    [[paragrafos]]
+    <div class="sign">
+      <span class="star" aria-hidden="true">★</span>
+      <img class="tree" src="[[img.pinheiroCitrico]]" alt="" width="72">
+      <p class="bf">[[fechamento]]</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <img src="[[img.pinheiroBranco]]" alt="" width="36">
+    [[rodape]]
+  </div>
+</div>
+</td></tr>
+</table>
+</body>
+</html>
