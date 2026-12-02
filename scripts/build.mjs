@@ -4,6 +4,8 @@
 //   dist/email.html    → vai para o RD Station (tag de nome + imagens hospedadas)
 //   dist/preview.html  → para ver no navegador (nome de exemplo + imagens embutidas)
 //   dist/email.txt     → versão em texto puro do e-mail
+//   dist/pagina.html   → página única com a animação em qualquer navegador
+//   index.html         → cópia da página, publicada pelo GitHub Pages
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -54,9 +56,12 @@ function imageSrc(key, { embed, base }) {
   return `data:image/png;base64,${data}`;
 }
 
-function render({ config, tokens, nome, embed }) {
+function render({ config, tokens, nome, embed, web = false }) {
+  let styles = stripComments(read('src/styles.css'));
+  // Página web: a animação vale em qualquer navegador, sem os blocos exclusivos do WebKit
+  if (web) styles = styles.replace(/@media screen and \(-webkit-min-device-pixel-ratio:0\)[^{]*\{\s*\[\[animado\]\]\s*\}/, '[[animado]]').replace(/@supports \(-webkit-touch-callout:none\)\{\s*\[\[animado\]\]\s*\}/, '');
   const css = applyTokens(
-    stripComments(read('src/styles.css'))
+    styles
       .replace('[[fontFace]]', fontFace(config.fontsBaseUrl))
       .split('[[animado]]').join(stripComments(read('src/animation.css'))),
     tokens
@@ -100,15 +105,20 @@ export function build() {
 
   const email = render({ config, tokens, nome: config.tagNome, embed: !config.assetsBaseUrl });
   const preview = render({ config, tokens, nome: config.nomePreview, embed: true });
+  // Página web usa as imagens do próprio repositório (caminho relativo), sem embutir
+  const pagina = (base) => render({ config: { ...config, assetsBaseUrl: base }, tokens, nome: config.nomePreview, embed: false, web: true });
 
   writeFileSync(join(root, 'dist/email.html'), email);
   writeFileSync(join(root, 'dist/preview.html'), preview);
   writeFileSync(join(root, 'dist/email.txt'), toText(config));
+  writeFileSync(join(root, 'dist/pagina.html'), pagina('../assets/img'));
+  writeFileSync(join(root, 'index.html'), pagina('assets/img')); // GitHub Pages abre o cartão na raiz
 
   const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
   console.log(`✓ dist/email.html   ${kb(email)}`);
   console.log(`✓ dist/preview.html ${kb(preview)}`);
   console.log('✓ dist/email.txt');
+  console.log('✓ dist/pagina.html e index.html');
   if (!config.assetsBaseUrl) {
     console.log('\n! assetsBaseUrl está vazio: as imagens foram embutidas no email.html.');
     console.log('  Gmail e Outlook bloqueiam imagem embutida. Hospede assets/img no RD Station antes do envio.');

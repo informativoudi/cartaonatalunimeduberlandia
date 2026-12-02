@@ -1,5 +1,7 @@
 # Cartão de Natal 2026 · Unimed Uberlândia
 
+**Ver o cartão:** https://informativoudi.github.io/cartaonatalunimeduberlandia/
+
 E-mail marketing animado do presente de Natal para colaboradores, enviado pelo RD Station. No Apple Mail e no iPhone a pessoa toca no presente, a tampa voa e o cartão com o valor aparece; no Gmail e no Outlook o cartão já chega aberto.
 
 | Apple Mail / iPhone | Gmail / Outlook |
@@ -31,6 +33,8 @@ dist/
   email.html      ← vai para o RD Station
   preview.html    ← para ver no navegador / aprovar com o cliente
   email.txt       ← versão em texto puro
+  pagina.html     ← página única, animação em qualquer navegador
+index.html        ← cópia de dist/pagina.html (é o que o GitHub Pages mostra)
 docs/             ← compatibilidade, fontes, ideias de melhoria
 legacy/           ← arquivo original, para referência
 ```

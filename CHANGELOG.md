@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0 — 02/12/2026
+- Página única (`dist/pagina.html` e `index.html` na raiz) com a animação funcionando em qualquer navegador; o GitHub Pages agora abre o cartão em vez do README.
+
 ## 1.1.0 — 02/12/2026
 - Presente redesenhado a partir de referência: caixa em perspectiva (SVG inline) com tampa e laço que saem voando, abas que se abrem, interior visível, brilho e explosão de confete.
 - Neve trocada por confete caindo (Verde Cítrico, branco e pouco Laranja).

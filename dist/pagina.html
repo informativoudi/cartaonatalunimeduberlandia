@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<title>Seu presente de Natal chegou!</title>
+<style>
+/* Fontes da marca: defina fontsBaseUrl em config.json para carregar a Unimed Sans. */
+body{margin:0;padding:0;background:#ece3d9;-webkit-text-size-adjust:100%;}
+.wrap{max-width:600px;margin:0 auto;font-family:'Unimed Sans', Arial, Helvetica, sans-serif;position:relative;overflow:hidden;background:#00995d;}
+.chk{display:none;}
+.confetti{position:absolute;top:0;left:0;right:0;height:100%;pointer-events:none;overflow:hidden;}
+.confetti i{position:absolute;top:-30px;display:block;width:7px;height:14px;border-radius:2px;background:#b1d34b;opacity:.9;}
+.confetti i.w{background:#ffffff;opacity:.75;}
+.confetti i.o{background:#f47920;}
+.confetti i.s{width:5px;height:10px;}
+.top{text-align:center;padding:32px 20px 0;position:relative;}
+.top img{display:inline-block;border:0;width:190px;max-width:55%;height:auto;}
+.msg{position:relative;color:#e6f5ee;font-size:16px;line-height:1.65;text-align:center;margin:0;padding:22px 32px 4px;}
+.msg b{font-family:'Unimed Sans', Arial, Helvetica, sans-serif;color:#ffffff;font-weight:800;letter-spacing:-.02em;font-size:28px;line-height:1.2;display:block;margin-bottom:10px;}
+.stage{display:none;position:relative;height:430px;max-height:430px;overflow:hidden;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 46%);}
+.hint{display:none;text-align:center;position:absolute;bottom:22px;left:0;right:0;cursor:pointer;}
+.hint span{display:inline-block;background:#ffffff;color:#004e4c;font-family:'Unimed Sans', Arial, Helvetica, sans-serif;font-weight:700;font-size:15px;line-height:1.3;padding:14px 28px;border-radius:999px;box-shadow:0 12px 28px rgba(7,63,45,.22);}
+.gift{position:relative;display:block;width:260px;height:280px;margin:56px auto 0;cursor:pointer;}
+.gift svg{position:absolute;left:0;top:0;width:260px;height:260px;display:block;overflow:visible;}
+.gift-inner{position:absolute;left:0;top:0;width:260px;height:260px;}
+.flaps{position:absolute;left:0;top:0;width:260px;height:260px;opacity:0;transform-origin:130px 130px;}
+.lid{position:absolute;left:0;top:0;width:260px;height:260px;transform-origin:130px 130px;}
+.shadow{position:absolute;left:50%;bottom:6px;width:170px;height:22px;margin-left:-85px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,40,30,.38) 0,rgba(0,40,30,0) 70%);}
+.glow{position:absolute;left:50%;top:40px;width:200px;height:200px;margin-left:-100px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(177,211,75,.55) 32%,rgba(177,211,75,0) 68%);}
+.pop{position:absolute;left:126px;top:118px;display:block;width:8px;height:16px;border-radius:2px;background:#b1d34b;opacity:0;}
+.pop.w{background:#ffffff;}
+.pop.o{background:#f47920;}
+.pop.s{width:6px;height:6px;border-radius:50%;}
+.card{margin:22px 20px 0;background:#ffffff;border-radius:24px 24px 0 24px;text-align:center;padding:32px 24px 28px;position:relative;box-shadow:0 12px 28px rgba(7,63,45,.22);}
+.eyebrow{display:inline-block;background:#004e4c;color:#ffffff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:999px;font-weight:700;}
+.card p{color:#4a5852;font-size:15px;line-height:1.65;margin:12px 0;}
+.value{margin:20px auto;padding:22px 12px 20px;background:#004e4c;background-image:linear-gradient(135deg,#00995d 0%,#004e4c 100%);border-radius:16px 16px 0 16px;}
+.value strong{display:block;font-family:'Unimed Sans', Arial, Helvetica, sans-serif;font-weight:800;letter-spacing:-.03em;color:#b1d34b;font-size:54px;line-height:1.05;}
+.value span{display:block;color:#ffffff;font-size:15px;line-height:1.5;margin-top:8px;}
+.sign{margin-top:18px;}
+.star{display:block;color:#f47920;font-size:22px;line-height:1;margin-bottom:2px;}
+.tree{display:inline-block;border:0;width:72px;height:auto;}
+.card .bf{font-family:'Unimed Slab', Georgia, 'Times New Roman', serif;color:#004e4c;font-size:26px;font-weight:700;margin:10px 0 0;letter-spacing:-.01em;}
+.foot{text-align:center;color:#e6f5ee;font-size:12px;line-height:1.5;padding:28px 20px 30px;position:relative;}
+.foot img{display:block;margin:0 auto 10px;border:0;width:36px;height:auto;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:.9}100%{transform:translateY(1150px) rotate(540deg);opacity:.15}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shadowFloat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.7}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes lidOff{0%{transform:translate(0,0) rotate(0);opacity:1}40%{transform:translate(-6px,-104px) rotate(-12deg);opacity:1}75%{transform:translate(-8px,-116px) rotate(-15deg);opacity:1}100%{transform:translate(-10px,-128px) rotate(-17deg);opacity:0}}
+@keyframes flapsOpen{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes glowUp{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+@keyframes p1{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-120px,-150px) rotate(320deg)}}
+@keyframes p2{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-70px,-190px) rotate(-260deg)}}
+@keyframes p3{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-20px,-210px) rotate(400deg)}}
+@keyframes p4{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(30px,-200px) rotate(-380deg)}}
+@keyframes p5{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(80px,-180px) rotate(300deg)}}
+@keyframes p6{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(130px,-140px) rotate(-300deg)}}
+@keyframes p7{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-150px,-80px) rotate(240deg)}}
+@keyframes p8{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(155px,-70px) rotate(-240deg)}}
+@keyframes p9{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-45px,-140px) rotate(200deg)}}
+@keyframes p10{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(55px,-130px) rotate(-200deg)}}
+@keyframes stageOut{0%{max-height:430px;opacity:1}100%{max-height:0;opacity:0}}
+@keyframes reveal{0%{opacity:0;transform:translateY(40px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media only screen and (max-width:480px){
+  .value strong{font-size:44px}
+  .msg b{font-size:23px}
+  .msg{padding-left:22px;padding-right:22px}
+  .card{margin-left:14px;margin-right:14px;padding-left:18px;padding-right:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .confetti{display:none !important}
+}
+
+.stage,.hint{display:block;}
+.card{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;overflow:hidden;box-shadow:none;}
+.confetti i{animation:fall 9s linear infinite;}
+.gift-inner{animation:float 2.6s cubic-bezier(.2,.8,.2,1) infinite;}
+.shadow{animation:shadowFloat 2.6s cubic-bezier(.2,.8,.2,1) infinite;}
+.chk:checked ~ .stage .hint{display:none;}
+.chk:checked ~ .stage .gift-inner{animation:shake .45s cubic-bezier(.2,.8,.2,1) 1;}
+.chk:checked ~ .stage .shadow{animation:none;}
+.chk:checked ~ .stage .lid{animation:lidOff 1.1s cubic-bezier(.2,.8,.2,1) .45s forwards;}
+.chk:checked ~ .stage .flaps{animation:flapsOpen .45s cubic-bezier(.2,.8,.2,1) .55s forwards;}
+.chk:checked ~ .stage .glow{animation:glowUp 1s cubic-bezier(.2,.8,.2,1) .6s forwards;}
+.chk:checked ~ .stage .p1{animation:p1 1.1s cubic-bezier(.2,.8,.2,1) .6s forwards;}
+.chk:checked ~ .stage .p2{animation:p2 1.1s cubic-bezier(.2,.8,.2,1) .65s forwards;}
+.chk:checked ~ .stage .p3{animation:p3 1.1s cubic-bezier(.2,.8,.2,1) .6s forwards;}
+.chk:checked ~ .stage .p4{animation:p4 1.1s cubic-bezier(.2,.8,.2,1) .7s forwards;}
+.chk:checked ~ .stage .p5{animation:p5 1.1s cubic-bezier(.2,.8,.2,1) .62s forwards;}
+.chk:checked ~ .stage .p6{animation:p6 1.1s cubic-bezier(.2,.8,.2,1) .68s forwards;}
+.chk:checked ~ .stage .p7{animation:p7 1.1s cubic-bezier(.2,.8,.2,1) .66s forwards;}
+.chk:checked ~ .stage .p8{animation:p8 1.1s cubic-bezier(.2,.8,.2,1) .64s forwards;}
+.chk:checked ~ .stage .p9{animation:p9 1.1s cubic-bezier(.2,.8,.2,1) .72s forwards;}
+.chk:checked ~ .stage .p10{animation:p10 1.1s cubic-bezier(.2,.8,.2,1) .7s forwards;}
+.chk:checked ~ .stage{animation:stageOut .5s cubic-bezier(.2,.8,.2,1) 2s forwards;}
+.chk:checked ~ .card{opacity:1;max-height:1400px;padding:32px 24px 28px;margin-top:6px;box-shadow:0 12px 28px rgba(7,63,45,.22);animation:reveal .6s cubic-bezier(.2,.8,.2,1) 2.1s backwards;}
+</style>
+</head>
+<body>
+<!-- Pré-cabeçalho: texto que aparece ao lado do assunto na caixa de entrada -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Um agradecimento da Unimed Uberlândia por tudo o que você fez em 2026.</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ece3d9" style="background:#ece3d9;">
+<tr><td align="center" style="padding:24px 0;">
+<div class="wrap" style="background:#00995d;">
+  <input type="checkbox" id="abrir" class="chk">
+
+  <div class="confetti" aria-hidden="true">
+    <i style="left:5%;animation-delay:0s"></i>
+    <i class="w s" style="left:14%;animation-delay:2.4s"></i>
+    <i style="left:24%;animation-delay:5.1s"></i>
+    <i class="o s" style="left:36%;animation-delay:1.2s"></i>
+    <i class="w" style="left:48%;animation-delay:6.3s"></i>
+    <i class="s" style="left:61%;animation-delay:3.4s"></i>
+    <i class="w" style="left:72%;animation-delay:0.6s"></i>
+    <i style="left:83%;animation-delay:4.6s"></i>
+    <i class="o" style="left:92%;animation-delay:2.0s"></i>
+    <i class="w s" style="left:97%;animation-delay:7.2s"></i>
+  </div>
+
+  <div class="top">
+    <img src="../assets/img/logo-unimed-negativo.png" alt="Unimed Uberlândia" width="190">
+  </div>
+
+  <p class="msg">
+    <b>Olá, Maria!</b>
+    Mais um ano chega ao fim e queremos aproveitar este momento para agradecer por tudo o que você fez ao longo de 2026.
+  </p>
+
+  <!-- FECHADO: só aparece em clientes WebKit (Apple Mail, iOS) -->
+  <div class="stage">
+    <label for="abrir" class="gift" aria-label="Abrir o presente">
+      <span class="shadow"></span>
+      <span class="glow"></span>
+      <span class="gift-inner">
+        <!-- Caixa -->
+        <svg viewBox="0 0 240 240" width="260" height="260" aria-hidden="true">
+          <defs>
+            <linearGradient id="unBoxL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1ebe3"/></linearGradient>
+            <linearGradient id="unBoxR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4dace"/><stop offset="1" stop-color="#d3c7b8"/></linearGradient>
+            <linearGradient id="unInside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#002b29"/><stop offset="1" stop-color="#004e4c"/></linearGradient>
+          </defs>
+          <clipPath id="unRim"><polygon points="40,120 120,90 200,120 120,150"/></clipPath>
+          <g clip-path="url(#unRim)">
+            <polygon points="40,120 120,90 200,120 120,150" fill="url(#unInside)"/>
+            <polygon points="40,120 120,90 120,124 40,154" fill="#c9bcab"/>
+            <polygon points="120,90 200,120 200,154 120,124" fill="#e6dccf"/>
+          </g>
+          <polygon points="40,120 120,150 120,225 40,195" fill="url(#unBoxL)"/>
+          <polygon points="120,150 200,120 200,195 120,225" fill="url(#unBoxR)"/>
+          <polygon points="72,132 88,138 88,213 72,207" fill="#b1d34b"/>
+          <polygon points="152,138 168,132 168,207 152,213" fill="#93b437"/>
+          <line x1="120" y1="150" x2="120" y2="225" stroke="#ffffff" stroke-opacity=".7" stroke-width="1"/>
+        </svg>
+        <span class="pop p1"></span><span class="pop w p2"></span><span class="pop s p3"></span><span class="pop o p4"></span><span class="pop w s p5"></span>
+        <span class="pop p6"></span><span class="pop w p7"></span><span class="pop s p8"></span><span class="pop w p9"></span><span class="pop o s p10"></span>
+        <!-- Abas que se abrem junto com a tampa -->
+        <span class="flaps">
+          <svg viewBox="0 0 240 240" width="260" height="260" aria-hidden="true">
+            <polygon points="40,120 120,90 104,62 26,94" fill="#efe7dc"/>
+            <polygon points="120,90 200,120 214,94 136,62" fill="#ddd2c4"/>
+            <polygon points="40,120 120,150 98,170 12,138" fill="#f7f2ec"/>
+            <polygon points="120,150 200,120 228,138 142,170" fill="#e9e0d4"/>
+            <polygon points="72,132 88,138 60,156 44,150" fill="#b1d34b"/>
+            <polygon points="152,138 168,132 196,150 180,156" fill="#a3c440"/>
+          </svg>
+        </span>
+        <!-- Tampa com laço -->
+        <span class="lid">
+          <svg viewBox="0 0 240 240" width="260" height="260" aria-hidden="true">
+            <defs>
+              <linearGradient id="unLidTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3ede5"/></linearGradient>
+            </defs>
+            <polygon points="34,118 120,150 120,166 34,134" fill="#efe8df"/>
+            <polygon points="120,150 206,118 206,134 120,166" fill="#d2c6b7"/>
+            <polygon points="69.5,131.2 84.5,136.8 84.5,152.8 69.5,147.2" fill="#a3c440"/>
+            <polygon points="155.5,136.8 170.5,131.2 170.5,147.2 155.5,152.8" fill="#86a52f"/>
+            <polygon points="34,118 120,86 206,118 120,150" fill="url(#unLidTop)"/>
+            <polygon points="69.5,131.2 84.5,136.8 170.5,104.8 155.5,99.2" fill="#b1d34b"/>
+            <polygon points="155.5,136.8 170.5,131.2 84.5,99.2 69.5,104.8" fill="#b1d34b"/>
+            <path d="M114,118 L98,144 L107,141 L109,151 L121,121 Z" fill="#93b437"/>
+            <path d="M126,118 L142,144 L133,141 L131,151 L119,121 Z" fill="#86a52f"/>
+            <path d="M120,117 C106,84 70,78 79,104 C84,118 106,122 120,117 Z" fill="#b1d34b"/>
+            <path d="M115,113 C104,95 88,92 90,104 C92,112 105,115 115,113 Z" fill="#6f8d22"/>
+            <path d="M120,117 C134,84 170,78 161,104 C156,118 134,122 120,117 Z" fill="#a3c440"/>
+            <path d="M125,113 C136,95 152,92 150,104 C148,112 135,115 125,113 Z" fill="#5f7a1c"/>
+            <ellipse cx="120" cy="117" rx="10" ry="7.5" fill="#93b437"/>
+            <ellipse cx="117.5" cy="114.5" rx="4.5" ry="2.6" fill="#d3e98f"/>
+          </svg>
+        </span>
+      </span>
+    </label>
+    <label for="abrir" class="hint"><span>Toque para abrir<br>o seu presente</span></label>
+  </div>
+
+  <!-- ABERTO: aparece direto em Gmail, Outlook e demais clientes -->
+  <div class="card">
+    <span class="eyebrow">Seu presente de Natal</span>
+    <div class="value">
+      <strong>R$ 300,00</strong>
+      <span>creditados no seu <b>Cartão UP</b> em <b>15/12</b></span>
+    </div>
+    <p>Neste ano, escolhemos um formato mais sustentável, sem emissão de cartão físico. O crédito já está disponível para você utilizar.</p>
+    <p>Agradecemos por fazer parte desta história de cuidado e desejamos um Natal cheio de boas lembranças ao lado das pessoas que são importantes para você.</p>
+    <div class="sign">
+      <span class="star" aria-hidden="true">★</span>
+      <img class="tree" src="../assets/img/pinheiro-citrico.png" alt="" width="72">
+      <p class="bf">Boas festas!</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <img src="../assets/img/pinheiro-branco.png" alt="" width="36">
+    © 2026 Unimed Uberlândia
+  </div>
+</div>
+</td></tr>
+</table>
+</body>
+</html>
