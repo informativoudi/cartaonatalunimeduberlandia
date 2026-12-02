@@ -29,11 +29,12 @@ body{margin:0;padding:0;background:$areia;-webkit-text-size-adjust:100%;}
 
 /* Palco do presente (escondido fora do WebKit) */
 .stage{display:none;position:relative;height:430px;max-height:430px;overflow:hidden;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 46%);}
-.hint{display:none;text-align:center;position:absolute;bottom:22px;left:0;right:0;cursor:pointer;}
-.hint span{display:inline-block;background:$branco;color:$verde-petroleo;font-family:$fonte;font-weight:700;font-size:15px;line-height:1.3;padding:14px 28px;border-radius:999px;box-shadow:$sombra;}
+.hint-text{display:none;margin:0;text-align:center;color:$texto-sobre-verde;font-size:14px;line-height:1.4;}
+.hint{display:none;text-align:center;margin:12px 0 0;cursor:pointer;}
+.hint span{display:inline-block;background:$verde-citrico;color:$verde-petroleo;font-family:$fonte;font-weight:800;font-size:16px;line-height:1.3;padding:16px 34px;border-radius:999px;border:3px solid $branco;box-shadow:$sombra;}
 
 /* Presente em perspectiva (SVG inline: Apple Mail e iOS desenham; os demais nem veem o palco) */
-.gift{position:relative;display:block;width:260px;height:280px;margin:56px auto 0;cursor:pointer;}
+.gift{position:relative;display:block;width:260px;height:262px;margin:24px auto 0;}
 .gift svg{position:absolute;left:0;top:0;width:260px;height:260px;display:block;overflow:visible;}
 .gift-inner{position:absolute;left:0;top:0;width:260px;height:260px;}
 .flaps{position:absolute;left:0;top:0;width:260px;height:260px;opacity:0;transform-origin:130px 130px;}
@@ -67,7 +68,7 @@ body{margin:0;padding:0;background:$areia;-webkit-text-size-adjust:100%;}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes shadowFloat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.7}}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
-@keyframes lidOff{0%{transform:translate(0,0) rotate(0);opacity:1}40%{transform:translate(-6px,-104px) rotate(-12deg);opacity:1}75%{transform:translate(-8px,-116px) rotate(-15deg);opacity:1}100%{transform:translate(-10px,-128px) rotate(-17deg);opacity:0}}
+@keyframes lidOff{0%{transform:translate(0,0) rotate(0);opacity:1}40%{transform:translate(-6px,-80px) rotate(-12deg);opacity:1}75%{transform:translate(-8px,-90px) rotate(-15deg);opacity:1}100%{transform:translate(-10px,-100px) rotate(-17deg);opacity:0}}
 @keyframes flapsOpen{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
 @keyframes glowUp{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
 @keyframes p1{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-120px,-150px) rotate(320deg)}}
@@ -81,6 +82,7 @@ body{margin:0;padding:0;background:$areia;-webkit-text-size-adjust:100%;}
 @keyframes p9{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-45px,-140px) rotate(200deg)}}
 @keyframes p10{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(55px,-130px) rotate(-200deg)}}
 @keyframes stageOut{0%{max-height:430px;opacity:1}100%{max-height:0;opacity:0}}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @keyframes reveal{0%{opacity:0;transform:translateY(40px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
 @media only screen and (max-width:480px){

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 02/12/2026
+- Botão "Clique aqui para abrir o seu presente" em destaque: agora o presente só abre por ele.
+- E-mail com estilos inline (juice), imagens com URL pública completa do GitHub Pages e sem script, de acordo com as regras de importação do RD Station.
+- `email.html` publicado na raiz, para importar no RD Station pela URL.
+- Revisão automática acusa imagem com caminho relativo e `<script>`.
+
 ## 1.2.0 — 02/12/2026
 - Página única (`dist/pagina.html` e `index.html` na raiz) com a animação funcionando em qualquer navegador; o GitHub Pages agora abre o cartão em vez do README.
 

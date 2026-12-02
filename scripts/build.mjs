@@ -1,7 +1,8 @@
 // Build do cartão: junta template + estilos + tokens + conteúdo em HTML pronto.
-// Sem dependências — só Node 18+.
+// Node 18+ e `npm install` (usa o juice para colocar o CSS inline, exigência do RD Station).
 //
-//   dist/email.html    → vai para o RD Station (tag de nome + imagens hospedadas)
+//   dist/email.html    → vai para o RD Station (tag de nome, imagens hospedadas, CSS inline)
+//   email.html         → cópia na raiz, para importar no RD Station pela URL do GitHub Pages
 //   dist/preview.html  → para ver no navegador (nome de exemplo + imagens embutidas)
 //   dist/email.txt     → versão em texto puro do e-mail
 //   dist/pagina.html   → página única com a animação em qualquer navegador
@@ -10,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import juice from 'juice';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -81,6 +83,19 @@ function render({ config, tokens, nome, embed, web = false }) {
   });
 }
 
+// Coloca os estilos básicos inline em cada elemento e mantém o <style> para
+// media queries, keyframes e a versão animada (Apple Mail / iOS).
+function inline(html) {
+  return juice(html, {
+    removeStyleTags: false,
+    preserveMediaQueries: true,
+    preserveKeyFrames: true,
+    preserveFontFaces: true,
+    applyWidthAttributes: false,
+    applyHeightAttributes: false,
+  }).replace(/(<img\b[^>]*?)\salt(?=[\s>])(?!=)/g, '$1 alt=""'); // juice tira o ="" do alt vazio
+}
+
 function toText(config) {
   const strip = (s) => s.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '');
   return [
@@ -103,22 +118,24 @@ export function build() {
   const tokens = readJson('src/tokens.json');
   mkdirSync(join(root, 'dist'), { recursive: true });
 
-  const email = render({ config, tokens, nome: config.tagNome, embed: !config.assetsBaseUrl });
+  const email = inline(render({ config, tokens, nome: config.tagNome, embed: !config.assetsBaseUrl }));
   const preview = render({ config, tokens, nome: config.nomePreview, embed: true });
-  // Página web usa as imagens do próprio repositório (caminho relativo), sem embutir
-  const pagina = (base) => render({ config: { ...config, assetsBaseUrl: base }, tokens, nome: config.nomePreview, embed: false, web: true });
+  // Página web: animação em qualquer navegador, imagens pela URL pública
+  const pagina = render({ config, tokens, nome: config.nomePreview, embed: !config.assetsBaseUrl, web: true });
 
   writeFileSync(join(root, 'dist/email.html'), email);
+  writeFileSync(join(root, 'email.html'), email); // URL pública para importar no RD Station
   writeFileSync(join(root, 'dist/preview.html'), preview);
   writeFileSync(join(root, 'dist/email.txt'), toText(config));
-  writeFileSync(join(root, 'dist/pagina.html'), pagina('../assets/img'));
-  writeFileSync(join(root, 'index.html'), pagina('assets/img')); // GitHub Pages abre o cartão na raiz
+  writeFileSync(join(root, 'dist/pagina.html'), pagina);
+  writeFileSync(join(root, 'index.html'), pagina); // GitHub Pages abre o cartão na raiz
 
   const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
   console.log(`✓ dist/email.html   ${kb(email)}`);
   console.log(`✓ dist/preview.html ${kb(preview)}`);
   console.log('✓ dist/email.txt');
   console.log('✓ dist/pagina.html e index.html');
+  console.log('✓ email.html (raiz, para importar no RD Station)');
   if (!config.assetsBaseUrl) {
     console.log('\n! assetsBaseUrl está vazio: as imagens foram embutidas no email.html.');
     console.log('  Gmail e Outlook bloqueiam imagem embutida. Hospede assets/img no RD Station antes do envio.');

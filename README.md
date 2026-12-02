@@ -1,6 +1,7 @@
 # Cartão de Natal 2026 · Unimed Uberlândia
 
-**Ver o cartão:** https://informativoudi.github.io/cartaonatalunimeduberlandia/
+**Ver o cartão:** https://informativoudi.github.io/cartaonatalunimeduberlandia/  
+**Importar no RD Station:** https://informativoudi.github.io/cartaonatalunimeduberlandia/email.html
 
 E-mail marketing animado do presente de Natal para colaboradores, enviado pelo RD Station. No Apple Mail e no iPhone a pessoa toca no presente, a tampa voa e o cartão com o valor aparece; no Gmail e no Outlook o cartão já chega aberto.
 
@@ -10,9 +11,10 @@ E-mail marketing animado do presente de Natal para colaboradores, enviado pelo R
 
 ## Começando
 
-Precisa só do **Node 18+** (sem `npm install`, o projeto não tem dependências).
+Precisa do **Node 18+**.
 
 ```bash
+npm install       # uma vez (instala o juice, que coloca o CSS inline)
 npm run dev       # preview em http://localhost:3000, recarrega a cada alteração
 npm run build     # gera dist/
 npm run release   # build + revisão antes do envio
@@ -35,6 +37,7 @@ dist/
   email.txt       ← versão em texto puro
   pagina.html     ← página única, animação em qualquer navegador
 index.html        ← cópia de dist/pagina.html (é o que o GitHub Pages mostra)
+email.html        ← cópia de dist/email.html (URL para importar no RD Station)
 docs/             ← compatibilidade, fontes, ideias de melhoria
 legacy/           ← arquivo original, para referência
 ```
@@ -42,10 +45,12 @@ legacy/           ← arquivo original, para referência
 ## Fluxo para enviar
 
 1. Edite o conteúdo em `src/config.json`.
-2. Suba os arquivos de `assets/img/` no RD Station (Arquivos) e cole a URL da pasta em `assetsBaseUrl`.
-3. `npm run release` — precisa terminar com `✓ Revisão ok`.
-4. Copie o conteúdo de `dist/email.html` para o editor HTML do RD Station e use `src/config.json → assunto` como assunto.
-5. Dispare um teste e confira no Gmail, Outlook e iPhone (checklist em [docs/compatibilidade.md](docs/compatibilidade.md)).
+2. `npm run release`, que precisa terminar com `✓ Revisão ok`.
+3. Suba para o GitHub os arquivos alterados (inclusive `email.html` e `index.html` da raiz) e espere o Pages publicar (1–2 min).
+4. No RD Station, importe o HTML pela URL `https://informativoudi.github.io/cartaonatalunimeduberlandia/email.html` (ou envie o arquivo `dist/email.html`). Use `assunto` do config como assunto.
+5. Dispare um teste e confira no Gmail, no Outlook e no iPhone (checklist em [docs/compatibilidade.md](docs/compatibilidade.md)).
+
+O `email.html` já atende às regras de importação do RD Station: sem JavaScript, estilos inline em cada elemento e imagens com URL pública completa. O `<style>` continua no arquivo só para o celular e para a versão animada do Apple Mail.
 
 ## Identidade visual
 
@@ -60,7 +65,7 @@ Segue o Design System Unimed Uberlândia:
 | Fundo externo | `areia` | `#ece3d9` |
 
 - Formato **box** (três cantos arredondados e o inferior direito reto) no cartão e no painel do valor.
-- Presente em perspectiva desenhado em SVG inline (caixa branca/areia, fita e laço em Verde Cítrico), com tampa que sai voando, abas que se abrem, brilho e confete saindo da caixa.
+- Presente em perspectiva desenhado em SVG inline (caixa branca/areia, fita e laço em Verde Cítrico), que só abre quando a pessoa clica no botão "Clique aqui para abrir o seu presente": a tampa sai voando, as abas se abrem e saem brilho e confete da caixa.
 - O **Pinheiro** da marca faz o papel de árvore de Natal, no lugar dos emojis.
 - Tipografia **Unimed Sans** quando a fonte estiver hospedada ([docs/fontes.md](docs/fontes.md)); Arial no restante.
 - Movimento curto e suave (`cubic-bezier(.2,.8,.2,1)`), sem elementos pulsando sem parar.

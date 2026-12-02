@@ -43,7 +43,7 @@
 
   <!-- FECHADO: só aparece em clientes WebKit (Apple Mail, iOS) -->
   <div class="stage">
-    <label for="abrir" class="gift" aria-label="Abrir o presente">
+    <span class="gift">
       <span class="shadow"></span>
       <span class="glow"></span>
       <span class="gift-inner">
@@ -103,8 +103,9 @@
           </svg>
         </span>
       </span>
-    </label>
-    <label for="abrir" class="hint"><span>[[textoBotao]]</span></label>
+    </span>
+    <p class="hint-text">[[dicaPresente]]</p>
+    <label for="abrir" class="hint" role="button"><span>[[textoBotao]]</span></label>
   </div>
 
   <!-- ABERTO: aparece direto em Gmail, Outlook e demais clientes -->

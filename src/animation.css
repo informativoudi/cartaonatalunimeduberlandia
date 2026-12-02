@@ -1,13 +1,16 @@
 /* Regras da versão animada. O build insere este arquivo nos dois blocos
-   WebKit do fim de styles.css. Pode usar $tokens normalmente. */
-.stage,.hint{display:block;}
-.card{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;overflow:hidden;box-shadow:none;}
+   WebKit do fim de styles.css. Pode usar $tokens normalmente.
+   O e-mail recebe os estilos básicos inline (exigência do RD Station), então
+   tudo aqui que sobrescreve um estilo básico precisa de !important. */
+.stage,.hint,.hint-text{display:block !important;}
+.card{display:none !important;}
+.hint span{animation:nudge 1.8s $ease 3;}
 .confetti i{animation:fall 9s linear infinite;}
 .gift-inner{animation:float 2.6s $ease infinite;}
 .shadow{animation:shadowFloat 2.6s $ease infinite;}
 
 /* Abrindo: chacoalha → tampa voa → brilho e confete saem da caixa → palco fecha → cartão aparece */
-.chk:checked ~ .stage .hint{display:none;}
+.chk:checked ~ .stage .hint,.chk:checked ~ .stage .hint-text{display:none !important;}
 .chk:checked ~ .stage .gift-inner{animation:shake .45s $ease 1;}
 .chk:checked ~ .stage .shadow{animation:none;}
 .chk:checked ~ .stage .lid{animation:lidOff 1.1s $ease .45s forwards;}
@@ -24,4 +27,4 @@
 .chk:checked ~ .stage .p9{animation:p9 1.1s $ease .72s forwards;}
 .chk:checked ~ .stage .p10{animation:p10 1.1s $ease .7s forwards;}
 .chk:checked ~ .stage{animation:stageOut .5s $ease 2s forwards;}
-.chk:checked ~ .card{opacity:1;max-height:1400px;padding:32px 24px 28px;margin-top:6px;box-shadow:$sombra;animation:reveal .6s $ease 2.1s backwards;}
+.chk:checked ~ .card{display:block !important;animation:reveal .6s $ease 2.1s backwards;}
