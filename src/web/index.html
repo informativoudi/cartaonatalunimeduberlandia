@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00995d">
+<meta name="robots" content="noindex">
+<title>[[assunto]]</title>
+<meta property="og:title" content="[[assunto]]">
+<meta property="og:description" content="[[dicaPresente]]">
+<link rel="icon" href="[[img.pinheiroCitrico]]">
+<style>
+/* Página do presente · Unimed Uberlândia
+   ?nome=Maria  → personaliza a saudação
+   ?gif=1       → modo de gravação do GIF (sem textos, linha do tempo controlada) */
+:root{
+  --verde:#00995d; --verde-escuro:#007a4a; --citrico:#b1d34b; --citrico-escuro:#93b437; --citrico-sombra:#7a9a2a;
+  --petroleo:#004e4c; --petroleo-escuro:#003a38; --laranja:#f47920; --areia:#ece3d9; --branco:#fff;
+  --texto:#1f2a26; --texto-suave:#4a5852;
+  --fonte:'Unimed Sans', 'DM Sans', Arial, Helvetica, sans-serif;
+  --fonte-slab:'Unimed Slab', Georgia, 'Times New Roman', serif;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-pop:cubic-bezier(.34,1.56,.64,1);
+  --S:150px; --H:-75px; --W:168px; --WH:-84px; --LH:34px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--fonte);color:var(--branco);background:var(--verde);background-image:radial-gradient(circle at 50% 38%,#1aad70 0,var(--verde) 42%,#00824f 100%);min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.page{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:36px 20px 40px;text-align:center;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+.logo{width:180px;max-width:50%;height:auto;display:block}
+.hello{margin:26px 0 6px;font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,6vw,36px);line-height:1.15}
+.sub{margin:0;color:#e6f5ee;font-size:17px;line-height:1.5}
+
+/* ---------- Cena 3D ---------- */
+.stage{position:relative;width:340px;height:380px;margin:4px auto 0;transition:height .6s var(--ease),opacity .5s var(--ease),transform .6s var(--ease)}
+.rays{position:absolute;left:50%;top:44%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.20) 0 7deg,rgba(255,255,255,0) 7deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 62%);}
+.glow{position:absolute;left:50%;top:46%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(214,236,140,.7) 22%,rgba(177,211,75,.25) 45%,rgba(177,211,75,0) 68%)}
+.shadow{position:absolute;left:50%;bottom:44px;width:190px;height:30px;margin-left:-95px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,35,25,.45) 0,rgba(0,35,25,0) 70%)}
+.scene{position:absolute;left:50%;top:0;width:0;height:0}
+.gift-btn{position:absolute;left:-130px;top:40px;width:260px;height:300px;border:0;padding:0;background:none;cursor:pointer;overflow:visible;perspective:1100px;perspective-origin:50% 0;-webkit-tap-highlight-color:transparent}
+.gift-btn:focus-visible{outline:3px solid var(--citrico);outline-offset:6px;border-radius:24px}
+.rig{position:absolute;left:130px;top:200px;transform-style:preserve-3d;transform:rotateX(-20deg)}
+.bouncer{transform-style:preserve-3d;transform-origin:0 75px 0}
+.spinner{transform-style:preserve-3d;transform:rotateY(-35deg)}
+.box,.lid,.bow{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* corpo (centro na origem) */
+.box .face{left:var(--H);top:var(--H);width:var(--S);height:var(--S)}
+.box .f{transform:translateZ(75px);background:linear-gradient(90deg,transparent 42%,var(--citrico) 42% 58%,transparent 58%),linear-gradient(180deg,#ffffff,#efe8df)}
+.box .r{transform:rotateY(90deg) translateZ(75px);background:linear-gradient(90deg,transparent 42%,var(--citrico-escuro) 42% 58%,transparent 58%),linear-gradient(180deg,#e6dccf,#d3c7b8)}
+.box .b{transform:rotateY(180deg) translateZ(75px);background:linear-gradient(90deg,transparent 42%,var(--citrico-sombra) 42% 58%,transparent 58%),linear-gradient(180deg,#d8ccbd,#c6b8a7)}
+.box .l{transform:rotateY(-90deg) translateZ(75px);background:linear-gradient(90deg,transparent 42%,var(--citrico) 42% 58%,transparent 58%),linear-gradient(180deg,#f6f1ea,#e7ded3)}
+.box .d{transform:rotateX(-90deg) translateZ(75px);background:#c6b8a7}
+/* interior (visível quando a tampa sai) */
+.box .if{transform:rotateY(180deg) translateZ(-74px);background:linear-gradient(180deg,#cdbfae,#a89886)}
+.box .ir{transform:rotateY(-90deg) translateZ(-74px);background:linear-gradient(180deg,#d9cdbf,#b5a693)}
+.box .ib{transform:translateZ(-74px);background:linear-gradient(180deg,#cdbfae,#a89886)}
+.box .il{transform:rotateY(90deg) translateZ(-74px);background:linear-gradient(180deg,#d9cdbf,#b5a693)}
+.box .id{transform:rotateX(90deg) translateZ(-74px);background:radial-gradient(circle,#00655f,var(--petroleo-escuro))}
+/* tampa (centro na origem da tampa) */
+.lid{transform:translateY(-88px)}
+.lid .face{left:var(--WH)}
+.lid .t{top:var(--WH);width:var(--W);height:var(--W);transform:rotateX(90deg) translateZ(17px);
+  background:linear-gradient(90deg,transparent 42%,var(--citrico) 42% 58%,transparent 58%),linear-gradient(0deg,transparent 42%,var(--citrico) 42% 58%,transparent 58%),linear-gradient(135deg,#ffffff,#f1ebe3)}
+.lid .s{top:-17px;width:var(--W);height:var(--LH)}
+.lid .sf{transform:translateZ(84px);background:linear-gradient(90deg,transparent 42%,var(--citrico) 42% 58%,transparent 58%),#f4eee7}
+.lid .sr{transform:rotateY(90deg) translateZ(84px);background:linear-gradient(90deg,transparent 42%,var(--citrico-escuro) 42% 58%,transparent 58%),#ddd2c4}
+.lid .sb{transform:rotateY(180deg) translateZ(84px);background:linear-gradient(90deg,transparent 42%,var(--citrico-sombra) 42% 58%,transparent 58%),#cfc3b3}
+.lid .sl{transform:rotateY(-90deg) translateZ(84px);background:linear-gradient(90deg,transparent 42%,var(--citrico) 42% 58%,transparent 58%),#ebe3d8}
+.lid .u{top:var(--WH);width:var(--W);height:var(--W);transform:rotateX(-90deg) translateZ(17px);background:#cfc3b3}
+.bow{transform:translateY(-17px)}
+.bow svg{position:absolute;left:-66px;top:-78px;width:132px;height:84px;overflow:visible}
+.bow .p2{transform:rotateY(90deg)}
+
+/* "?" que sai da caixa (GIF) */
+.surprise{position:absolute;left:50%;top:40px;width:150px;height:190px;margin-left:-75px;opacity:0;transform-origin:50% 100%;pointer-events:none}
+.surprise svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,40,30,.35))}
+
+/* brilhinhos */
+.spark{position:absolute;width:22px;height:22px;opacity:0;pointer-events:none;background:
+  conic-gradient(from 45deg,transparent 0 0);}
+.spark:before,.spark:after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:4px;transform:translate(-50%,-50%)}
+.spark:before{width:4px;height:22px}
+.spark:after{width:22px;height:4px}
+.spark.c:before,.spark.c:after{background:var(--citrico)}
+
+/* ---------- Botão e cartão ---------- */
+.cta{margin:6px 0 0;appearance:none;border:3px solid #fff;background:var(--citrico);color:var(--petroleo);font:800 18px/1.2 var(--fonte);padding:18px 38px;border-radius:999px;cursor:pointer;box-shadow:0 14px 30px rgba(7,63,45,.3);transition:transform .2s var(--ease),box-shadow .2s var(--ease);animation:nudge 2.2s var(--ease) infinite}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(7,63,45,.34)}
+.cta:active{transform:scale(.97)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hint{margin:12px 0 0;font-size:14px;color:#d4efe2}
+.card{display:none;width:100%;max-width:520px;margin:10px auto 0;background:#fff;color:var(--texto);border-radius:28px 28px 0 28px;padding:34px 26px 30px;box-shadow:0 20px 50px rgba(7,63,45,.32);text-align:center}
+.eyebrow{display:inline-block;background:var(--petroleo);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 18px;border-radius:999px;font-weight:700}
+.value{margin:22px 0;padding:26px 14px 22px;border-radius:18px 18px 0 18px;background:linear-gradient(135deg,var(--verde) 0%,var(--petroleo) 100%);color:#fff}
+.value strong{display:block;font-weight:800;letter-spacing:-.03em;color:var(--citrico);font-size:clamp(46px,12vw,62px);line-height:1.05}
+.value span{display:block;margin-top:8px;font-size:16px;line-height:1.5}
+.card p{color:var(--texto-suave);font-size:16px;line-height:1.65;margin:12px 0}
+.sign{margin-top:20px}
+.star{display:block;color:var(--laranja);font-size:24px;line-height:1}
+.tree{width:78px;height:auto;display:inline-block}
+.card .bf{font-family:var(--fonte-slab);color:var(--petroleo);font-size:30px;font-weight:700;margin:8px 0 0}
+.again{margin-top:18px;background:none;border:0;color:var(--verde);font:700 14px var(--fonte);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:auto;padding-top:34px;font-size:12px;color:#d4efe2}
+.foot img{display:block;width:34px;margin:0 auto 8px;opacity:.9}
+
+/* ---------- Animações ---------- */
+@keyframes spin{from{transform:rotateY(-35deg)}to{transform:rotateY(325deg)}}
+@keyframes bounce{
+  0%{transform:translateY(0) scale3d(1.08,.9,1.08)}
+  12%{transform:translateY(0) scale3d(.95,1.06,.95)}
+  50%{transform:translateY(-70px) scale3d(1,1,1)}
+  86%{transform:translateY(0) scale3d(.98,1.03,.98)}
+  100%{transform:translateY(0) scale3d(1.08,.9,1.08)}}
+@keyframes shadowB{0%,100%{transform:scale(1.05);opacity:1}50%{transform:scale(.68);opacity:.5}}
+@keyframes shake{0%,100%{transform:rotateZ(0)}15%{transform:rotateZ(-7deg)}30%{transform:rotateZ(7deg)}45%{transform:rotateZ(-6deg)}60%{transform:rotateZ(5deg)}75%{transform:rotateZ(-3deg)}}
+@keyframes lidOff{0%{transform:translateY(-88px)}18%{transform:translateY(-98px) rotateX(0)}100%{transform:translate3d(-30px,-250px,40px) rotateZ(-28deg) rotateX(35deg) scale3d(.15,.15,.15)}}
+@keyframes lidOffGif{0%{transform:translateY(-88px)}18%{transform:translateY(-98px) rotateX(0)}100%{transform:translate3d(-40px,-420px,40px) rotateZ(-30deg) rotateX(40deg)}}
+@keyframes raysIn{0%{opacity:0;transform:scale(.4) rotate(0)}30%{opacity:1}100%{opacity:1;transform:scale(1) rotate(40deg)}}
+@keyframes raysSpin{from{transform:rotate(40deg)}to{transform:rotate(400deg)}}
+@keyframes glowIn{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.15)}100%{opacity:.75;transform:scale(1)}}
+@keyframes qIn{0%{opacity:0;transform:translateY(120px) scale(.2) rotate(-25deg)}55%{opacity:1;transform:translateY(-30px) scale(1.12) rotate(8deg)}75%{transform:translateY(-12px) scale(.96) rotate(-4deg)}100%{opacity:1;transform:translateY(-20px) scale(1) rotate(0)}}
+@keyframes qFloat{0%,100%{transform:translateY(-20px) rotate(0)}50%{transform:translateY(-34px) rotate(4deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes nudge{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.06)}90%{transform:scale(.98)}}
+@keyframes stageOut{to{height:0;opacity:0;transform:scale(.7)}}
+@keyframes cardIn{0%{opacity:0;transform:translateY(80px) scale(.85)}60%{opacity:1;transform:translateY(-8px) scale(1.02)}100%{opacity:1;transform:none}}
+
+/* Estado parado: pula e gira */
+.bouncer{animation:bounce .9s var(--ease) infinite}
+.spinner{animation:spin 6s linear infinite}
+.shadow{animation:shadowB .9s var(--ease) infinite}
+.spark{animation:twinkle 2.4s var(--ease) infinite}
+
+/* Abrindo */
+.open .bouncer{animation:none;transform:none}
+.open .shadow{animation:none}
+.open .spinner{animation-play-state:paused}
+.open .rig{animation:shake .5s var(--ease) 1}
+.open .lid{animation:lidOff 1s var(--ease) .45s forwards}
+.open .rays{animation:raysIn .9s var(--ease) .6s forwards,raysSpin 14s linear 1.5s infinite}
+.open .glow{animation:glowIn .9s var(--ease) .55s forwards}
+.revealed .stage{animation:stageOut .6s var(--ease) forwards}
+.revealed .card{display:block;animation:cardIn .8s var(--ease-pop) .15s backwards}
+.open .cta,.open .hint{visibility:hidden}
+.revealed .cta,.revealed .hint{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .bouncer,.spinner,.shadow,.spark,.cta{animation:none!important}
+}
+
+/* ---------- Modo GIF (?gif=1): tudo numa linha do tempo de 6,2 s ---------- */
+.gif body,.gif{background:#00995d}
+.gif body{background-image:none}
+.gif .page{padding:0;min-height:0;width:560px;height:460px;max-width:none;overflow:hidden;justify-content:center}
+.gif .logo,.gif .hello,.gif .sub,.gif .cta,.gif .hint,.gif .foot,.gif .card{display:none}
+.gif .stage{transform:scale(1.16);margin-top:-14px}
+.gif .bouncer{animation:bounce .9s var(--ease) 0s 2 forwards}
+.gif .spinner{animation:spin 1.8s cubic-bezier(.45,.05,.35,1) 0s 1 forwards}
+.gif .shadow{animation:shadowB .9s var(--ease) 0s 2 forwards}
+.gif .rig{animation:shake .5s var(--ease) 1.85s 1}
+.gif .lid{animation:lidOffGif 1s var(--ease) 2.3s forwards}
+.gif .glow{animation:glowIn .9s var(--ease) 2.4s forwards}
+.gif .rays{animation:raysIn .9s var(--ease) 2.45s forwards}
+.gif .surprise{animation:qIn .9s var(--ease) 2.7s forwards,qFloat 2.4s ease-in-out 3.6s infinite}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main class="page" id="page">
+  <img class="logo" src="[[img.logo]]" alt="Unimed Uberlândia">
+  <h1 class="hello" id="hello">Olá!</h1>
+  <p class="sub">[[dicaPresente]]</p>
+
+  <div class="stage" id="stage">
+    <div class="rays"></div>
+    <div class="glow"></div>
+    <div class="shadow"></div>
+    <span class="spark" style="left:30px;top:90px;animation-delay:.2s"></span>
+    <span class="spark c" style="left:292px;top:70px;animation-delay:1.1s"></span>
+    <span class="spark" style="left:300px;top:230px;animation-delay:1.7s"></span>
+    <span class="spark c" style="left:22px;top:250px;animation-delay:.7s"></span>
+    <span class="spark" style="left:160px;top:6px;animation-delay:2s"></span>
+    <div class="surprise" aria-hidden="true">
+      <svg viewBox="0 0 120 150">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 44 C28 12 92 10 92 44 C92 70 60 66 60 94" stroke="#004e4c" stroke-width="26" transform="translate(5 7)"/>
+          <path d="M28 44 C28 12 92 10 92 44 C92 70 60 66 60 94" stroke="#b1d34b" stroke-width="26"/>
+          <path d="M33 38 C38 22 70 18 80 34" stroke="#e3f1b4" stroke-width="7" opacity=".9"/>
+        </g>
+        <circle cx="65" cy="133" r="15" fill="#004e4c"/>
+        <circle cx="60" cy="126" r="15" fill="#b1d34b"/>
+        <circle cx="55" cy="121" r="4.5" fill="#e3f1b4"/>
+      </svg>
+    </div>
+    <div class="scene">
+      <button class="gift-btn" id="gift" type="button" aria-label="Abrir o presente">
+        <div class="rig"><div class="bouncer"><div class="spinner">
+          <div class="box">
+            <i class="face if"></i><i class="face ir"></i><i class="face ib"></i><i class="face il"></i><i class="face id"></i>
+            <i class="face f"></i><i class="face r"></i><i class="face b"></i><i class="face l"></i><i class="face d"></i>
+          </div>
+          <div class="lid">
+            <i class="face t"></i><i class="face u"></i>
+            <i class="face s sf"></i><i class="face s sr"></i><i class="face s sb"></i><i class="face s sl"></i>
+            <div class="bow">
+              <svg viewBox="0 0 132 84" aria-hidden="true"><use href="#laco"/></svg>
+              <svg class="p2" viewBox="0 0 132 84" aria-hidden="true"><use href="#laco"/></svg>
+            </div>
+          </div>
+        </div></div></div>
+      </button>
+    </div>
+  </div>
+
+  <button class="cta" id="cta" type="button">[[textoBotaoWeb]]</button>
+  <p class="hint">ou toque no presente</p>
+
+  <section class="card" id="card" aria-live="polite">
+    <span class="eyebrow">[[eyebrow]]</span>
+    <div class="value">
+      <strong>[[valor]]</strong>
+      <span>[[detalheValor]]</span>
+    </div>
+    [[paragrafos]]
+    <div class="sign">
+      <span class="star" aria-hidden="true">★</span>
+      <img class="tree" src="[[img.pinheiroCitrico]]" alt="">
+      <p class="bf">[[fechamento]]</p>
+    </div>
+    <button class="again" id="again" type="button">Abrir de novo</button>
+  </section>
+
+  <footer class="foot">
+    <img src="[[img.pinheiroBranco]]" alt="">
+    [[rodape]]
+  </footer>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="laco">
+      <path d="M62 70 L44 84 L52 84 L54 92 L68 72 Z" fill="#7a9a2a"/>
+      <path d="M70 70 L88 84 L80 84 L78 92 L64 72 Z" fill="#6b8a22"/>
+      <path d="M66 68 C50 30 6 18 14 52 C18 70 46 76 66 68 Z" fill="#b1d34b"/>
+      <path d="M60 62 C48 40 26 34 28 52 C30 62 46 66 60 62 Z" fill="#5f7a1c"/>
+      <path d="M66 68 C82 30 126 18 118 52 C114 70 86 76 66 68 Z" fill="#a3c440"/>
+      <path d="M72 62 C84 40 106 34 104 52 C102 62 86 66 72 62 Z" fill="#55701a"/>
+      <path d="M22 40 C28 30 40 30 48 38" stroke="#e3f1b4" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="66" cy="66" rx="13" ry="10" fill="#93b437"/>
+      <ellipse cx="62" cy="62" rx="5" ry="3" fill="#d3e98f"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const GIF = params.has('gif');
+  const root = document.documentElement;
+  if (GIF) root.classList.add('gif');
+
+  // Saudação com o primeiro nome (ignora a tag do RD se ela não for trocada)
+  const nome = (params.get('nome') || '').trim();
+  if (nome && !nome.includes('{')) {
+    const primeiro = nome.split(/\s+/)[0].toLowerCase();
+    document.getElementById('hello').textContent = 'Olá, ' + primeiro.charAt(0).toUpperCase() + primeiro.slice(1) + '!';
+  }
+
+  // ---------- Confete determinístico (mesma cena no navegador e no GIF) ----------
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  const CORES = ['#b1d34b', '#ffffff', '#b1d34b', '#ffffff', '#f47920', '#d3e98f', '#004e4c'];
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+  }
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function makeBurst(n) {
+    return Array.from({ length: n }, () => ({
+      a: -Math.PI / 2 + (rnd() - 0.5) * 2.4, v: 520 + rnd() * 620, w: 6 + rnd() * 7, h: 10 + rnd() * 9,
+      c: CORES[(rnd() * CORES.length) | 0], spin: (rnd() - 0.5) * 18, wob: rnd() * 6, round: rnd() < 0.22,
+    }));
+  }
+  const burst = makeBurst(GIF ? 110 : 160);
+  const ambient = Array.from({ length: GIF ? 12 : 34 }, () => ({
+    x: rnd(), delay: rnd() * 8, speed: 60 + rnd() * 70, w: 5 + rnd() * 5, h: 9 + rnd() * 7,
+    c: CORES[(rnd() * 4) | 0], spin: (rnd() - 0.5) * 6, sway: 10 + rnd() * 26,
+  }));
+  let burstAt = null, origin = { x: 0, y: 0 };
+
+  function piece(x, y, w, h, rot, c, round, flip) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(1, flip);
+    ctx.fillStyle = c;
+    if (round) { ctx.beginPath(); ctx.arc(0, 0, w * 0.55, 0, Math.PI * 2); ctx.fill(); }
+    else ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  function draw(t) { // t em segundos
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const p of ambient) {
+      const tt = t - p.delay; if (tt < 0) continue;
+      const span = (H + 60) / p.speed, k = (tt % span);
+      const y = -30 + k * p.speed, x = p.x * W + Math.sin(k * 1.6 + p.delay) * p.sway;
+      ctx.globalAlpha = 0.55;
+      piece(x, y, p.w, p.h, k * p.spin, p.c, false, Math.cos(k * 3 + p.delay));
+    }
+    ctx.globalAlpha = 1;
+    if (burstAt === null) return;
+    const tb = t - burstAt; if (tb < 0) return;
+    const g = 900, drag = 1.6;
+    for (const p of burst) {
+      const e = (1 - Math.exp(-drag * tb)) / drag; // deslocamento com arrasto
+      const x = origin.x + Math.cos(p.a) * p.v * e + Math.sin(tb * 2 + p.wob) * 12 * tb;
+      const y = origin.y + Math.sin(p.a) * p.v * e + 0.5 * g * tb * tb * 0.55;
+      if (y > H + 40) continue;
+      ctx.globalAlpha = Math.max(0, Math.min(1, 1.6 - tb * 0.28));
+      piece(x, y, p.w, p.h, p.spin * tb, p.c, p.round, Math.cos(tb * 9 + p.wob));
+    }
+    ctx.globalAlpha = 1;
+  }
+  function setOrigin() {
+    const r = document.querySelector('.rig').getBoundingClientRect();
+    origin = { x: r.left + r.width / 2, y: r.top - 70 };
+  }
+
+  resize();
+  addEventListener('resize', resize);
+
+  if (GIF) {
+    // O script de gravação chama renderAt(t) quadro a quadro
+    burstAt = 2.45;
+    window.renderAt = (t) => {
+      document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t * 1000; });
+      setOrigin(); draw(t);
+    };
+    window.renderAt(0);
+    return;
+  }
+
+  // ---------- Navegador ----------
+  const start = performance.now();
+  (function loop() { draw((performance.now() - start) / 1000); requestAnimationFrame(loop); })();
+
+  const page = document.getElementById('page');
+  let aberto = false;
+  function abrir() {
+    if (aberto) return; aberto = true;
+    page.classList.add('open');
+    setOrigin();
+    burstAt = (performance.now() - start) / 1000 + 0.62;
+    setTimeout(() => {
+      page.classList.add('revealed');
+      document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1900);
+  }
+  document.getElementById('gift').addEventListener('click', abrir);
+  document.getElementById('cta').addEventListener('click', abrir);
+  document.getElementById('again').addEventListener('click', () => {
+    page.classList.remove('open', 'revealed'); burstAt = null; aberto = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

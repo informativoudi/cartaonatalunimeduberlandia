@@ -1,14 +1,16 @@
-// Build do cartão: junta template + estilos + tokens + conteúdo em HTML pronto.
-// Node 18+ e `npm install` (usa o juice para colocar o CSS inline, exigência do RD Station).
+// Build do projeto: junta conteúdo (config.json), marca (tokens.json) e templates.
+// Node 18+ e `npm install` (usa o juice para colocar o CSS do e-mail inline).
 //
-//   dist/email.html    → vai para o RD Station (tag de nome, imagens hospedadas, CSS inline)
+//   dist/email.html    → e-mail para o RD Station: GIF do presente + botão "Clique para ver"
 //   email.html         → cópia na raiz, para importar no RD Station pela URL do GitHub Pages
-//   dist/preview.html  → para ver no navegador (nome de exemplo + imagens embutidas)
+//   dist/preview.html  → e-mail com nome de exemplo, para ver no navegador
 //   dist/email.txt     → versão em texto puro do e-mail
-//   dist/pagina.html   → página única com a animação em qualquer navegador
-//   index.html         → cópia da página, publicada pelo GitHub Pages
+//   index.html         → página do presente (GitHub Pages): caixa 3D, abertura e cartão
+//   dist/pagina.html   → cópia da página
+//
+// O GIF (assets/img/presente.gif) é gravado a partir da página: veja scripts/gif.py.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import juice from 'juice';
@@ -21,6 +23,7 @@ const IMAGENS = {
   logo: 'logo-unimed-negativo.png',
   pinheiroCitrico: 'pinheiro-citrico.png',
   pinheiroBranco: 'pinheiro-branco.png',
+  gif: 'presente.gif',
 };
 
 // Pesos da Unimed Sans/Slab esperados em fontsBaseUrl (veja docs/fontes.md)
@@ -32,7 +35,6 @@ const FONTES = [
 ];
 
 const joinUrl = (base, file) => base.replace(/\/+$/, '') + '/' + file;
-
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*\n+/g, '\n');
 
 function applyTokens(css, tokens) {
@@ -45,7 +47,7 @@ function applyTokens(css, tokens) {
 }
 
 function fontFace(base) {
-  if (!base) return '/* Fontes da marca: defina fontsBaseUrl em config.json para carregar a Unimed Sans. */';
+  if (!base) return '';
   return FONTES.map(([family, weight, file]) =>
     `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;font-display:swap;src:url('${joinUrl(base, file)}') format('woff2');}`
   ).join('\n');
@@ -53,43 +55,41 @@ function fontFace(base) {
 
 function imageSrc(key, { embed, base }) {
   const file = IMAGENS[key];
-  if (!embed && base) return joinUrl(base, file);
-  const data = readFileSync(join(root, 'assets/img', file)).toString('base64');
-  return `data:image/png;base64,${data}`;
+  const local = join(root, 'assets/img', file);
+  if ((!embed && base) || (base && !existsSync(local))) return joinUrl(base, file);
+  const mime = file.endsWith('.gif') ? 'image/gif' : 'image/png';
+  return `data:${mime};base64,${readFileSync(local).toString('base64')}`;
 }
 
-function render({ config, tokens, nome, embed, web = false }) {
-  let styles = stripComments(read('src/styles.css'));
-  // Página web: a animação vale em qualquer navegador, sem os blocos exclusivos do WebKit
-  if (web) styles = styles.replace(/@media screen and \(-webkit-min-device-pixel-ratio:0\)[^{]*\{\s*\[\[animado\]\]\s*\}/, '[[animado]]').replace(/@supports \(-webkit-touch-callout:none\)\{\s*\[\[animado\]\]\s*\}/, '');
-  const css = applyTokens(
-    styles
-      .replace('[[fontFace]]', fontFace(config.fontsBaseUrl))
-      .split('[[animado]]').join(stripComments(read('src/animation.css'))),
-    tokens
-  ).trim();
-
-  const values = {
-    ...config,
-    css,
-    saudacao: config.saudacao.replace('[[nome]]', nome),
-    paragrafos: config.paragrafos.map((p) => `<p>${p}</p>`).join('\n    '),
-  };
-  for (const key of Object.keys(IMAGENS)) values[`img.${key}`] = imageSrc(key, { embed, base: config.assetsBaseUrl });
-
-  return read('src/template.html').replace(/\[\[([\w.]+)\]\]/g, (m, key) => {
+function fill(template, values) {
+  return template.replace(/\[\[([\w.]+)\]\]/g, (m, key) => {
     if (!(key in values)) throw new Error(`Placeholder sem valor no template: ${m}`);
     return values[key];
   });
 }
 
-// Coloca os estilos básicos inline em cada elemento e mantém o <style> para
-// media queries, keyframes e a versão animada (Apple Mail / iOS).
+function baseValues(config, { nome, embed }) {
+  const values = {
+    ...config,
+    saudacao: config.saudacao.replace('[[nome]]', nome),
+    paragrafos: config.paragrafos.map((p) => `<p>${p}</p>`).join('\n    '),
+  };
+  for (const key of Object.keys(IMAGENS)) values[`img.${key}`] = imageSrc(key, { embed, base: config.assetsBaseUrl });
+  return values;
+}
+
+// ---------- E-mail ----------
+function renderEmail({ config, tokens, nome, embed }) {
+  const css = applyTokens(stripComments(read('src/email/styles.css')).replace('[[fontFace]]', fontFace(config.fontsBaseUrl)), tokens).trim();
+  const link = config.paginaUrl + '?nome=' + nome;
+  return fill(read('src/email/template.html'), { ...baseValues(config, { nome, embed }), css, link });
+}
+
+// Estilos básicos inline em cada elemento; o <style> fica para celular e modo escuro.
 function inline(html) {
   return juice(html, {
     removeStyleTags: false,
     preserveMediaQueries: true,
-    preserveKeyFrames: true,
     preserveFontFaces: true,
     applyWidthAttributes: false,
     applyHeightAttributes: false,
@@ -103,14 +103,17 @@ function toText(config) {
     '',
     strip(config.abertura),
     '',
-    `${strip(config.eyebrow).toUpperCase()}: ${config.valor}, ${strip(config.detalheValor)}.`,
-    '',
-    ...config.paragrafos.map(strip).flatMap((p) => [p, '']),
-    strip(config.fechamento),
+    strip(config.dicaPresente) + '. ' + strip(config.textoBotaoEmail) + ':',
+    config.paginaUrl + '?nome=' + config.tagNome,
     '',
     strip(config.rodape),
     '',
   ].join('\n');
+}
+
+// ---------- Página ----------
+function renderPage({ config }) {
+  return fill(read('src/web/index.html'), baseValues(config, { nome: '', embed: !config.assetsBaseUrl }));
 }
 
 export function build() {
@@ -118,27 +121,28 @@ export function build() {
   const tokens = readJson('src/tokens.json');
   mkdirSync(join(root, 'dist'), { recursive: true });
 
-  const email = inline(render({ config, tokens, nome: config.tagNome, embed: !config.assetsBaseUrl }));
-  const preview = render({ config, tokens, nome: config.nomePreview, embed: true });
-  // Página web: animação em qualquer navegador, imagens pela URL pública
-  const pagina = render({ config, tokens, nome: config.nomePreview, embed: !config.assetsBaseUrl, web: true });
+  const email = inline(renderEmail({ config, tokens, nome: config.tagNome, embed: !config.assetsBaseUrl }));
+  const preview = renderEmail({ config, tokens, nome: config.nomePreview, embed: true });
+  const pagina = renderPage({ config });
 
-  writeFileSync(join(root, 'dist/email.html'), email);
-  writeFileSync(join(root, 'email.html'), email); // URL pública para importar no RD Station
-  writeFileSync(join(root, 'dist/preview.html'), preview);
-  writeFileSync(join(root, 'dist/email.txt'), toText(config));
-  writeFileSync(join(root, 'dist/pagina.html'), pagina);
-  writeFileSync(join(root, 'index.html'), pagina); // GitHub Pages abre o cartão na raiz
+  const out = {
+    'dist/email.html': email,
+    'email.html': email,
+    'dist/preview.html': preview,
+    'dist/email.txt': toText(config),
+    'dist/pagina.html': pagina,
+    'index.html': pagina,
+  };
+  for (const [file, content] of Object.entries(out)) writeFileSync(join(root, file), content);
 
   const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + ' KB';
-  console.log(`✓ dist/email.html   ${kb(email)}`);
-  console.log(`✓ dist/preview.html ${kb(preview)}`);
+  console.log(`✓ email.html e dist/email.html  ${kb(email)}`);
+  console.log(`✓ dist/preview.html             ${kb(preview)}`);
   console.log('✓ dist/email.txt');
-  console.log('✓ dist/pagina.html e index.html');
-  console.log('✓ email.html (raiz, para importar no RD Station)');
+  console.log(`✓ index.html e dist/pagina.html ${kb(pagina)}`);
   if (!config.assetsBaseUrl) {
-    console.log('\n! assetsBaseUrl está vazio: as imagens foram embutidas no email.html.');
-    console.log('  Gmail e Outlook bloqueiam imagem embutida. Hospede assets/img no RD Station antes do envio.');
+    console.log('\n! assetsBaseUrl está vazio: as imagens foram embutidas.');
+    console.log('  Gmail e Outlook bloqueiam imagem embutida. Hospede assets/img antes do envio.');
   }
 }
 

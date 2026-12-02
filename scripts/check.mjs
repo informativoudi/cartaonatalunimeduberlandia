@@ -19,9 +19,13 @@ for (const img of html.match(/<img\b[^>]*>/g) ?? []) if (!/\balt=/.test(img)) er
 const kb = Buffer.byteLength(html) / 1024;
 if (/src="(?!https?:|data:)/.test(html)) erros.push('Imagem com caminho relativo: o RD Station não acha. Use URL completa em assetsBaseUrl.');
 if (/<script/i.test(html)) erros.push('Tem <script> no e-mail: o RD Station remove.');
-if (!/<div class="wrap"[^>]*style="[^"]*max-width/.test(html)) avisos.push('Estilos não parecem estar inline (rode npm install).');
+if (!/<table[^>]*class="wrap"[^>]*style="[^"]*background/.test(html)) avisos.push('Estilos não parecem estar inline (rode npm install).');
 if (html.includes('data:image')) avisos.push('Imagens embutidas (data:image). Gmail/Outlook não exibem: preencha assetsBaseUrl.');
 if (kb > 102) avisos.push(`E-mail com ${kb.toFixed(0)} KB. Acima de 102 KB o Gmail corta a mensagem ("Mensagem cortada").`);
+const gif = join(root, 'assets/img/presente.gif');
+if (!existsSync(gif)) erros.push('Falta assets/img/presente.gif (rode python3 scripts/gif.py).');
+else if (readFileSync(gif).length > 1.5 * 1024 * 1024) avisos.push('GIF acima de 1,5 MB: pode demorar para carregar no celular.');
+if (!html.includes(config.paginaUrl)) erros.push('O link da página não está no e-mail.');
 if (!config.fontsBaseUrl) avisos.push('Sem fontsBaseUrl: Apple Mail vai usar Arial no lugar da Unimed Sans.');
 
 avisos.forEach((a) => console.log('! ' + a));

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 — 02/12/2026
+- Novo formato, porque Gmail e Outlook não rodam animação nem clique no e-mail:
+  - **E-mail:** GIF do presente pulando, girando e abrindo, com um "?" no lugar do cartão, e botão "Clique para ver" (VML no Outlook para Windows). Estrutura em tabelas, CSS inline e proteção para o modo escuro (Apple Mail e Outlook).
+  - **Página:** caixa em 3D (CSS) que pula e gira, abre com tampa voando, raios, brilho e confete em canvas, e mostra o cartão com o valor. Saudação com o nome vindo do link.
+- GIF gravado quadro a quadro a partir da própria página (`npm run gif`), com fundo no verde exato do e-mail e ~0,9 MB.
+
 ## 1.3.0 — 02/12/2026
 - Botão "Clique aqui para abrir o seu presente" em destaque: agora o presente só abre por ele.
 - E-mail com estilos inline (juice), imagens com URL pública completa do GitHub Pages e sem script, de acordo com as regras de importação do RD Station.

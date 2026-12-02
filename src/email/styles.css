@@ -1,0 +1,55 @@
+/* E-mail do presente · Unimed Uberlândia
+   - $token → valor de src/tokens.json (trocado no build)
+   - O build coloca estas regras inline em cada elemento (exigência do RD Station)
+     e mantém o <style> para o celular e para o modo escuro. */
+
+[[fontFace]]
+
+:root{color-scheme:light only;supported-color-schemes:light only;}
+body{margin:0;padding:0;background:$areia;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+table{border-collapse:collapse;}
+img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;}
+a{text-decoration:none;}
+
+.bg{background:$areia;}
+.wrap{width:600px;max-width:600px;background:$verde-institucional;}
+.logo-cell{padding:36px 20px 0;text-align:center;}
+.logo{display:inline-block;width:190px;max-width:55%;height:auto;}
+.hello{padding:24px 32px 0;text-align:center;font-family:$fonte;font-size:30px;line-height:1.2;font-weight:800;color:$branco;letter-spacing:-.02em;}
+.text{padding:12px 36px 0;text-align:center;font-family:$fonte;font-size:16px;line-height:1.65;color:$texto-sobre-verde;}
+.tip{padding:18px 32px 0;text-align:center;font-family:$fonte;font-size:18px;line-height:1.4;font-weight:700;color:$branco;}
+.gif-cell{padding:4px 20px 0;text-align:center;}
+.gif{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;}
+.btn-cell{padding:8px 20px 0;text-align:center;}
+.btn-table{border-collapse:separate;}
+.btn-td{background:$verde-citrico;border-radius:999px;}
+.btn{display:inline-block;padding:18px 44px;font-family:$fonte;font-size:18px;line-height:1.2;font-weight:800;color:$verde-petroleo;text-decoration:none;border-radius:999px;border:3px solid $branco;}
+.small{padding:14px 32px 0;text-align:center;font-family:$fonte;font-size:13px;line-height:1.5;color:$texto-sobre-verde;}
+.small a{color:$branco;text-decoration:underline;}
+.foot{padding:34px 20px 32px;text-align:center;font-family:$fonte;font-size:12px;line-height:1.5;color:$texto-sobre-verde;}
+.foot img{display:block;margin:0 auto 10px;width:36px;height:auto;}
+
+@media only screen and (max-width:620px){
+  .wrap{width:100% !important;}
+  .hello{font-size:25px !important;padding-left:20px !important;padding-right:20px !important;}
+  .text{padding-left:22px !important;padding-right:22px !important;}
+  .gif-cell{padding-left:8px !important;padding-right:8px !important;}
+  .btn{padding:16px 34px !important;}
+}
+
+/* Modo escuro: segura as cores da marca (Apple Mail / iOS) */
+@media (prefers-color-scheme:dark){
+  .bg{background:$areia !important;}
+  .wrap{background:$verde-institucional !important;}
+  .hello,.tip{color:$branco !important;}
+  .text,.small,.foot{color:$texto-sobre-verde !important;}
+  .btn-td{background:$verde-citrico !important;}
+  .btn{color:$verde-petroleo !important;}
+}
+/* Modo escuro do Outlook.com, Outlook novo e apps do Outlook */
+[data-ogsb] .bg{background:$areia !important;}
+[data-ogsb] .wrap{background:$verde-institucional !important;}
+[data-ogsb] .btn-td{background:$verde-citrico !important;}
+[data-ogsc] .hello,[data-ogsc] .tip{color:$branco !important;}
+[data-ogsc] .text,[data-ogsc] .small,[data-ogsc] .foot{color:$texto-sobre-verde !important;}
+[data-ogsc] .btn{color:$verde-petroleo !important;}
